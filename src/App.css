@@ -1,0 +1,476 @@
+/*
+ * Layout patch for the four extracted portfolio sections.
+ * The original HTML used Tailwind's CDN. These rules restore the important
+ * layout primitives even when the React app is not generating Tailwind utilities.
+ */
+
+#experience,
+#projects,
+#technologies,
+#contact {
+  box-sizing: border-box;
+  width: 100%;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+#experience *,
+#projects *,
+#technologies *,
+#contact * {
+  box-sizing: border-box;
+}
+
+#experience,
+#projects,
+#technologies {
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  overflow: hidden;
+}
+
+/* Section headings */
+#experience > div:first-child,
+#projects > div:first-child,
+#technologies > div:first-child {
+  width: min(100% - 2rem, 80rem);
+  margin: 0 auto 2.75rem;
+  padding-inline: 0;
+}
+
+#experience > div:first-child > div,
+#projects > div:first-child > div,
+#technologies > div:first-child > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+#experience h2,
+#projects h2,
+#technologies h2,
+#contact h2 {
+  margin: 0;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+#experience .experience-space-pill,
+#projects .projects-space-pill,
+#technologies .technologies-space-pill,
+#contact .contact-space-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  max-width: 100%;
+  margin-bottom: .75rem;
+  padding: .35rem .85rem;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+/* Moving experience and project cards */
+#experience .experience-drift-viewport,
+#projects .projects-drift-viewport,
+#technologies .technologies-drift-viewport {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1.5rem;
+}
+
+#experience .experience-drift-track,
+#projects .projects-drift-track,
+#technologies .technologies-drift-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  gap: 2rem;
+  padding-inline: 1rem;
+  will-change: transform;
+}
+
+#experience .experience-space-card,
+#projects .projects-space-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 1rem;
+  color: #f8fafc;
+}
+
+#experience .experience-space-card {
+  width: 340px;
+  min-height: 260px;
+  padding: 1.5rem;
+}
+
+#projects .projects-space-card {
+  width: 330px;
+  min-height: 390px;
+  padding: 1.25rem;
+}
+
+#experience .experience-space-card > div:first-child > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: 1rem;
+}
+
+#experience .experience-space-card > div:first-child > div:first-child > div:first-child {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .85rem;
+}
+
+#experience .experience-space-card h3,
+#projects .projects-space-card h3 {
+  margin: 0;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", Inter, ui-sans-serif, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+#experience .experience-space-card p,
+#projects .projects-space-card p {
+  margin-top: .5rem;
+  color: #cbd5e1;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+#experience .experience-space-card > div:first-child > div:first-child > div:first-child > div:first-child {
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: .75rem;
+}
+
+#experience .experience-space-card > div:first-child > div:first-child > div:first-child > div:first-child svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#experience .experience-space-card > div:first-child > div:first-child > span {
+  flex: 0 0 auto;
+  max-width: 46%;
+  border-radius: 999px;
+  padding: .3rem .55rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .65rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#experience .experience-space-card > div:last-child,
+#projects .projects-space-card > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: 1.1rem;
+  padding-top: .85rem;
+}
+
+#experience .experience-space-card > div:last-child span,
+#projects .projects-space-card > div:last-child span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: .2rem .55rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .63rem;
+  line-height: 1.45;
+}
+
+/* Project banners */
+#projects .projects-space-card > div:first-child > div:first-child {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border-radius: .75rem;
+}
+
+#projects .projects-space-card > div:first-child > div:first-child svg {
+  display: block;
+  width: 100%;
+  height: 7rem;
+}
+
+#projects .projects-space-card > div:first-child > div:nth-child(2) {
+  margin-bottom: .35rem;
+  color: #67e8f9;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .68rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#projects .projects-space-card > div:first-child > div:nth-child(3) p {
+  margin-top: .6rem;
+}
+
+/* Technology ribbon */
+#technologies .technologies-drift-track {
+  gap: 1.25rem;
+}
+
+#technologies .technologies-space-card {
+  display: flex;
+  flex: 0 0 auto;
+  width: 176px;
+  min-height: 88px;
+  align-items: center;
+  gap: .85rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: #fff;
+}
+
+#technologies .technologies-space-card > div:first-child {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: .75rem;
+  border: 1px solid;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+#technologies .technologies-space-card > div:last-child {
+  min-width: 0;
+}
+
+#technologies .technologies-space-card > div:last-child > div:first-child {
+  color: #fff;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#technologies .technologies-space-card > div:last-child > div:last-child {
+  margin-top: .25rem;
+  color: #d8b4fe;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .58rem;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* Contact form */
+#contact {
+  width: min(100% - 2rem, 56rem);
+  margin-inline: auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+}
+
+#contact > div:first-child {
+  max-width: 46rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+#contact > div:first-child p {
+  max-width: 42rem;
+  margin: .9rem auto 0;
+  color: #94a3b8;
+  font-size: .95rem;
+  line-height: 1.65;
+}
+
+#contact .contact-space-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-radius: 1.5rem;
+}
+
+#contact .contact-space-card > div:first-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+#contact .contact-space-card > div > div {
+  min-width: 0;
+}
+
+#contact label {
+  display: block;
+  margin: 0 0 .55rem;
+  color: #d8b4fe;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+#contact input,
+#contact textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: .75rem;
+  padding: .85rem 1rem;
+  background: rgba(5, 2, 26, .85);
+  border: 1px solid rgba(112, 66, 248, .35);
+  color: #fff;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+#contact textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: #64748b;
+}
+
+#contact input:focus,
+#contact textarea:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 1px #22d3ee;
+}
+
+#contact .contact-cosmic-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  border-radius: .75rem;
+  padding: .8rem 1.5rem;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+#contact .contact-cosmic-button svg {
+  display: block;
+  width: 1rem !important;
+  height: 1rem !important;
+  min-width: 1rem;
+  flex: 0 0 1rem;
+}
+
+#contact .contact-space-card > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: .5rem;
+}
+
+#contact .contact-space-card > div:last-child > span {
+  color: #94a3b8;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .7rem;
+  line-height: 1.5;
+}
+
+#contact [role="status"] {
+  border-radius: .75rem;
+  padding: 1rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  #experience .experience-space-card { width: 430px; }
+  #projects .projects-space-card { width: 400px; }
+  #technologies .technologies-space-card { width: 192px; }
+}
+
+@media (max-width: 639px) {
+  #experience > div:first-child,
+  #projects > div:first-child,
+  #technologies > div:first-child {
+    width: calc(100% - 2rem);
+  }
+
+  #experience .experience-space-card { min-height: 280px; }
+  #projects .projects-space-card { min-height: 410px; }
+  #contact .contact-space-card > div:first-child {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  #contact .contact-space-card > div:last-child {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #contact .contact-cosmic-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #experience .experience-drift-track,
+  #projects .projects-drift-track,
+  #technologies .technologies-drift-track,
+  #experience .experience-space-card,
+  #projects .projects-space-card,
+  #technologies .technologies-space-card {
+    animation: none !important;
+  }
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: none;
+}

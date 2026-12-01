@@ -1,0 +1,406 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
+.cosmic-navbar,
+.cosmic-navbar * {
+  box-sizing: border-box;
+}
+
+.cosmic-navbar {
+  --nav-void: #030014;
+  --nav-purple: #7042f8;
+  --nav-violet: #a855f7;
+  --nav-lilac: #d8b4fe;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 68px;
+  padding-top: 4px;
+  overflow: visible;
+  color: #f8fafc;
+  background: rgba(5, 0, 18, 0.82);
+  border-top: 4px solid rgba(148, 145, 160, 0.32);
+  border-bottom: 1px solid rgba(112, 66, 248, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "Inter", sans-serif;
+}
+
+/* A soft lilac highlight sweeps from the left edge to the right every second. */
+.cosmic-navbar::before {
+  position: absolute;
+  z-index: 0;
+  top: -4px;
+  left: 0;
+  width: 24%;
+  height: 3px;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(216, 180, 254, 0.12) 20%,
+    rgba(216, 180, 254, 0.95) 50%,
+    rgba(168, 85, 247, 0.5) 72%,
+    transparent 100%
+  );
+  filter: blur(1.6px);
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.65);
+  transform: translateX(-120%);
+  animation: cosmic-navbar-light-sweep 1s linear infinite;
+}
+
+/* Animated purple wave */
+.cosmic-navbar-light-sweep {
+  position: absolute;
+  top: -5px;
+  left: -55%;
+  width: 55%;
+  height: 14px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 150, 255, 0.5),
+    #d8b4fe,
+    rgba(196, 150, 255, 0.5),
+    transparent
+  );
+
+  /* Create a wave-shaped line */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20'%3E%3Cpath d='M0 10 Q37.5 0 75 10 T150 10 T225 10 T300 10' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E");
+
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+
+  filter: blur(2px);
+
+  animation: cosmic-navbar-light-sweep 1s linear infinite;
+}
+
+/* @keyframes cosmic-navbar-light-sweep {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(182%);
+    opacity: 0;
+  }
+} */
+
+.cosmic-navbar__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1280px;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cosmic-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  color: #f1f5f9;
+  text-decoration: none;
+}
+
+.cosmic-navbar__brand-mark {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.cosmic-navbar__brand-mark::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: inherit;
+  background: rgba(147, 51, 234, 0.25);
+  filter: blur(11px);
+  transition: background 180ms ease;
+}
+
+.cosmic-navbar__brand:hover .cosmic-navbar__brand-mark::before {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+.cosmic-navbar__brand-mark svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.cosmic-navbar__brand-name {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.cosmic-navbar__brand:hover .cosmic-navbar__brand-name {
+  color: #fff;
+}
+
+.space-pill {
+  background: rgba(15, 10, 42, 0.55);
+  border: 1px solid rgba(112, 66, 248, 0.42);
+  box-shadow:
+    inset 0 0 14px rgba(112, 66, 248, 0.22),
+    0 4px 24px rgba(3, 0, 20, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.cosmic-navbar__desktop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.cosmic-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.cosmic-navbar__link:hover {
+  color: #fff;
+  background: rgba(168, 85, 247, 0.2);
+}
+
+.cosmic-navbar__resume-link:hover {
+  color: #67e8f9;
+}
+
+.cosmic-navbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 19px;
+  flex: 0 0 auto;
+}
+
+.cosmic-navbar__social {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.cosmic-navbar__social svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.cosmic-navbar__social:hover {
+  transform: scale(1.1);
+}
+
+.cosmic-navbar__social--github:hover,
+.cosmic-navbar__social--leetcode:hover {
+  color: #67e8f9;
+}
+
+.cosmic-navbar__social--linkedin:hover {
+  color: #c4b5fd;
+}
+
+.cosmic-navbar__mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 10px;
+  color: #e9d5ff;
+  cursor: pointer;
+}
+
+.cosmic-navbar__mobile-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.cosmic-navbar__mobile-menu {
+  display: none;
+}
+
+.cosmic-navbar a:focus-visible,
+.cosmic-navbar button:focus-visible {
+  outline: 2px solid #00d2ff;
+  outline-offset: 3px;
+}
+
+/* Keep the complete desktop pill intact on tablet widths. */
+@media (max-width: 1023px) {
+  .cosmic-navbar__inner {
+    padding-inline: 24px;
+  }
+
+  .cosmic-navbar__desktop {
+    display: none;
+  }
+
+  .cosmic-navbar__actions {
+    gap: 14px;
+  }
+
+  .cosmic-navbar__mobile-toggle {
+    display: inline-flex;
+  }
+
+  .cosmic-navbar__mobile-menu {
+    position: absolute;
+    z-index: 1;
+    top: 68px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 24px 16px;
+    background: rgba(6, 3, 28, 0.96);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
+  }
+
+  .cosmic-navbar__mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .cosmic-navbar__mobile-menu a,
+  .cosmic-navbar__mobile-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px 4px;
+    border: 0;
+    background: transparent;
+    color: #e2e8f0;
+    font: 500 14px "Inter", sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 160ms ease;
+  }
+
+  .cosmic-navbar__mobile-menu a:hover,
+  .cosmic-navbar__mobile-menu button:hover {
+    color: #d8b4fe;
+  }
+
+  .cosmic-navbar__mobile-menu button {
+    color: #d8b4fe;
+  }
+}
+
+@media (max-width: 480px) {
+  .cosmic-navbar__inner {
+    padding-inline: 16px;
+  }
+
+  .cosmic-navbar__brand {
+    gap: 7px;
+  }
+
+  .cosmic-navbar__brand-name {
+    font-size: 13px;
+  }
+
+  .cosmic-navbar__brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cosmic-navbar__brand-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cosmic-navbar__actions {
+    gap: 11px;
+  }
+
+  .cosmic-navbar__social,
+  .cosmic-navbar__social svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-navbar::before {
+    animation: none;
+  }
+
+  .cosmic-navbar *,
+  .cosmic-navbar *::before,
+  .cosmic-navbar *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
