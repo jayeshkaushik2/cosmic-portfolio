@@ -3,6 +3,7 @@ import Navbar from "./components/NavBar";
 import ExperienceSection from "./components/Experience";
 import ProjectsSection from "./components/Project";
 import TechnologiesSection from "./components/Skill";
+import ResumeSection from "./components/Resume";
 import ContactSection from "./components/Contact";
 import "./App.css";
 import Summary from "./components/Summary";
@@ -11,7 +12,10 @@ import Footer from "./components/Footer";
 
 export default function App() {
   const openResumeModal = () => {
-    // Connect this to your resume modal implementation.
+    document.getElementById("resume")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
 
   return (
@@ -22,6 +26,7 @@ export default function App() {
         <ExperienceSection />
         <ProjectsSection />
         <TechnologiesSection />
+        <ResumeSection />
         <ContactSection />
         <Footer />
         {/* <MarsRevolving /> */}

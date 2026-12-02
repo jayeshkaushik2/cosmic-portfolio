@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import resumePdf from "../assets/myresume.pdf";
 
 export type NavBarProps = {
   /** Called when either Resume button is clicked. */
@@ -12,6 +13,7 @@ const NAV_ITEMS = [
   { href: "#experience", label: "Experience", id: "experience" },
   { href: "#projects", label: "Projects", id: "projects" },
   { href: "#technologies", label: "Technologies", id: "technologies" },
+  { href: "#resume", label: "Resume", id: "resume" },
   { href: "#contact", label: "Contact", id: "contact" },
 ] as const;
 
@@ -260,6 +262,57 @@ const navBarStyles = `
   color: #f0abfc;
 }
 
+.cosmic-navbar__resume-link {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(189, 47, 255, 0.24) 0%, rgba(15, 10, 42, 0.72) 100%);
+  border: 1px solid rgba(189, 47, 255, 0.35);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cosmic-navbar__resume-link svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #67e8f9;
+}
+
+.cosmic-navbar__resume-link:hover {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(189, 47, 255, 0.42) 0%, rgba(59, 17, 128, 0.8) 100%);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 14px rgba(189, 47, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .cosmic-navbar__resume-link {
+    width: 40px;
+    padding: 8px;
+  }
+
+  .cosmic-navbar__resume-label {
+    display: none;
+  }
+}
+
 .cosmic-navbar__mobile-toggle {
   display: none;
   width: 40px;
@@ -372,6 +425,17 @@ const navBarStyles = `
   }
 }
 
+@media (max-width: 639px) {
+  .cosmic-navbar__resume-link {
+    width: 40px;
+    padding: 8px;
+  }
+
+  .cosmic-navbar__resume-label {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .cosmic-navbar__inner {
     padding: 0 16px;
@@ -395,12 +459,14 @@ const navBarStyles = `
     height: 24px;
   }
 
-  .cosmic-navbar__social {
+  .cosmic-navbar__social,
+  .cosmic-navbar__resume-link {
     width: 32px;
     height: 32px;
   }
 
-  .cosmic-navbar__social svg {
+  .cosmic-navbar__social svg,
+  .cosmic-navbar__resume-link svg {
     width: 16px;
     height: 16px;
   }
@@ -526,7 +592,7 @@ export default function NavBar({
             })}
           </nav>
 
-          {/* Right: social links and mobile menu toggle */}
+          {/* Right: Download Resume, social links and mobile menu toggle */}
           <div className="cosmic-navbar__actions">
             <a
               href="https://github.com/jayeshkaushik2"
@@ -606,6 +672,13 @@ export default function NavBar({
               {item.label}
             </a>
           ))}
+          <a
+            href={resumePdf}
+            download="Jayesh_Kaushik_Resume.pdf"
+            onClick={closeMobileMenu}
+          >
+            Download Resume
+          </a>
           {onResumeClick && (
             <button type="button" onClick={handleResumeClick}>
               Floating Resume (PDF)
