@@ -538,7 +538,7 @@ export default function NavBar({
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
-  const handleNavClick = (e, id: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
 
