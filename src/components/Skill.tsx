@@ -1,10 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import type { IconType } from "react-icons";
+import {
+  SiApachekafka,
+  SiCelery,
+  SiDjango,
+  SiDocker,
+  SiFastapi,
+  SiLinux,
+  SiMongodb,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiTypescript,
+} from "react-icons/si";
+import { TbPlugConnected } from "react-icons/tb";
+import EliareOrb from "./EliareOrb";
 
 type TechnologyItem = {
   name: string;
-  badge: string;
-  accent: string;
+  icon: IconType;
+  iconColor: string; // logo colour (brightened to read on the dark glass)
+  accent: string; // tint for the badge box / glow
 };
 
 type Orbit = {
@@ -25,78 +43,79 @@ const orbits: Orbit[] = [
     id: "languages",
     label: "Languages",
     tag: "LANGUAGE",
-    radius: 120,
+    radius: 118,
     duration: 46,
     reverse: false,
     startAngle: -90,
     color: "#38bdf8",
     items: [
-      { name: "Python", badge: "PY", accent: "#38bdf8" },
-      { name: "TypeScript", badge: "TS", accent: "#c084fc" },
+      { name: "Python", icon: SiPython, iconColor: "#4B9CD3", accent: "#38bdf8" },
+      { name: "TypeScript", icon: SiTypescript, iconColor: "#4A8FE0", accent: "#c084fc" },
     ],
   },
   {
     id: "databases",
     label: "Databases",
     tag: "DATABASE",
-    radius: 220,
+    radius: 206,
     duration: 62,
     reverse: true,
     startAngle: 30,
     color: "#818cf8",
     items: [
-      { name: "PostgreSQL", badge: "PG", accent: "#818cf8" },
-      { name: "MongoDB", badge: "MG", accent: "#c084fc" },
-      { name: "Redis", badge: "RD", accent: "#f472b6" },
+      { name: "PostgreSQL", icon: SiPostgresql, iconColor: "#6FA8DC", accent: "#818cf8" },
+      { name: "MongoDB", icon: SiMongodb, iconColor: "#5FBF60", accent: "#c084fc" },
+      { name: "Redis", icon: SiRedis, iconColor: "#F0554A", accent: "#f472b6" },
     ],
   },
   {
     id: "frameworks",
     label: "Frameworks",
     tag: "FRAMEWORK",
-    radius: 320,
+    radius: 294,
     duration: 80,
     reverse: false,
     startAngle: -30,
     color: "#a855f7",
     items: [
-      { name: "FastAPI", badge: "FA", accent: "#00d2ff" },
-      { name: "Django & DRF", badge: "DJ", accent: "#a855f7" },
-      { name: "React", badge: "RE", accent: "#38bdf8" },
+      { name: "FastAPI", icon: SiFastapi, iconColor: "#2DD4BF", accent: "#00d2ff" },
+      { name: "Django & DRF", icon: SiDjango, iconColor: "#44B78B", accent: "#a855f7" },
+      { name: "React", icon: SiReact, iconColor: "#61DAFB", accent: "#38bdf8" },
     ],
   },
   {
     id: "tools",
     label: "Tools",
     tag: "TOOLING",
-    radius: 420,
+    radius: 382,
     duration: 98,
     reverse: true,
     startAngle: 60,
     color: "#22d3ee",
     items: [
-      { name: "Celery", badge: "CL", accent: "#22d3ee" },
-      { name: "Apache Kafka", badge: "KF", accent: "#e879f9" },
-      { name: "Docker", badge: "DK", accent: "#60a5fa" },
+      { name: "Celery", icon: SiCelery, iconColor: "#A9CC54", accent: "#22d3ee" },
+      { name: "Apache Kafka", icon: SiApachekafka, iconColor: "#E5E7EB", accent: "#e879f9" },
+      { name: "Docker", icon: SiDocker, iconColor: "#2496ED", accent: "#60a5fa" },
     ],
   },
   {
     id: "others",
     label: "Others",
     tag: "SYSTEMS",
-    radius: 520,
+    radius: 470,
     duration: 120,
     reverse: false,
     startAngle: 15,
     color: "#f472b6",
     items: [
-      { name: "WebSockets", badge: "WS", accent: "#00d2ff" },
-      { name: "Linux", badge: "LNX", accent: "#94a3b8" },
+      { name: "WebSockets", icon: TbPlugConnected, iconColor: "#00d2ff", accent: "#00d2ff" },
+      { name: "Linux", icon: SiLinux, iconColor: "#FCC624", accent: "#94a3b8" },
     ],
   },
 ];
 
-const CANVAS = 1160; // square canvas the orbits are laid out in
+const CANVAS = 820; // square canvas the orbits are laid out in
+const ORB_SIZE = 150; // px, size of the Eliare orb
 const CENTER = CANVAS / 2;
 
 const technologiesStyles = `
@@ -126,16 +145,46 @@ const technologiesStyles = `
   100% { opacity: 1; filter: blur(0); transform: scale(1); }
 }
 
+.technologies-section {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100svh;
+  padding: 84px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .technologies-heading-wrap {
+  flex: none;
   max-width: 1280px;
-  margin: 0 auto 24px auto;
-  padding: 0 16px;
+  margin: 0 auto 28px auto;
   text-align: center;
+}
+
+.technologies-layout {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.technologies-stage-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .technologies-section-title {
   margin: 0;
-  font-size: 1.875rem;
+  font-size: 1.75rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -143,7 +192,7 @@ const technologiesStyles = `
 }
 
 @media (min-width: 640px) {
-  .technologies-section-title { font-size: 3rem; }
+  .technologies-section-title { font-size: 2.5rem; }
 }
 
 .technologies-cosmic-gradient {
@@ -156,68 +205,61 @@ const technologiesStyles = `
 /* ---------- Stage ---------- */
 .orbit-stage {
   position: relative;
-  width: 100%;
-  overflow: hidden;
+  flex: none;
+  overflow: visible;
 }
 
 .orbit-canvas {
   position: absolute;
   left: 50%;
-  top: 0;
-  transform-origin: top center;
+  top: 50%;
 }
 
-/* ---------- Sun ---------- */
+/* ---------- Sun (interactive wireframe orb) ---------- */
 .orbit-sun {
   position: absolute;
-  width: 124px;
-  height: 124px;
-  margin: -62px 0 0 -62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
   z-index: 5;
-  background:
-    radial-gradient(circle at 35% 30%, #ffffff 0%, #e9b8ff 14%, #bd2fff 45%, #5b1fa8 78%, #1a0838 100%);
-  box-shadow:
-    0 0 36px 8px rgba(189, 47, 255, 0.55),
-    0 0 110px 30px rgba(139, 92, 246, 0.35),
-    0 0 220px 70px rgba(56, 189, 248, 0.14),
-    inset 0 0 22px rgba(255, 255, 255, 0.35);
 }
 
 .orbit-sun::before {
   content: "";
   position: absolute;
-  inset: -22px;
+  inset: -30px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(189, 47, 255, 0.35) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(189, 47, 255, 0.28) 0%, rgba(139, 92, 246, 0.12) 42%, transparent 70%);
   animation: orbitSunPulse 5s ease-in-out infinite;
   pointer-events: none;
 }
 
-.orbit-sun::after {
-  content: "";
-  position: absolute;
-  inset: -9px;
-  border-radius: 50%;
-  padding: 2px;
-  background: conic-gradient(from 0deg, transparent 0deg, transparent 200deg, #38bdf8 280deg, #ffffff 340deg, #bd2fff 360deg);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: orbitSpin 9s linear infinite;
+.eliare-orb {
+  position: relative;
   pointer-events: none;
 }
 
-.orbit-sun-name {
-  position: relative;
-  font-size: 1.15rem;
+.eliare-orb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.eliare-orb-bloom,
+.eliare-orb-glow {
+  mix-blend-mode: screen;
+}
+
+.eliare-orb-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(26, 8, 56, 0.85);
+  background: radial-gradient(closest-side, rgba(7, 4, 20, 0.78), transparent);
+  text-shadow: 0 0 12px rgba(189, 47, 255, 0.95), 0 0 2px #000000;
 }
 
 /* ---------- Rings ---------- */
@@ -237,10 +279,8 @@ const technologiesStyles = `
 .orbit-ring.is-dim { opacity: 0.22; }
 
 /* Hovering any card freezes the whole system so it is easy to read and click. */
-.orbit-stage:has(.tech-card-shell:hover) .orbit-ring,
-.orbit-stage:has(.tech-card-shell:hover) .orbit-counter,
-.orbit-stage:has(.orbit-legend-item:hover) .orbit-ring,
-.orbit-stage:has(.orbit-legend-item:hover) .orbit-counter {
+.orbit-stage.is-paused .orbit-ring,
+.orbit-stage.is-paused .orbit-counter {
   animation-play-state: paused;
 }
 
@@ -339,9 +379,9 @@ const technologiesStyles = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  min-width: 96px;
-  padding: 10px 12px 9px;
+  gap: 5px;
+  min-width: 84px;
+  padding: 8px 10px 7px;
   border-radius: 14.5px;
   background:
     radial-gradient(120% 90% at 0% 0%, rgba(189, 47, 255, 0.14) 0%, transparent 55%),
@@ -355,8 +395,8 @@ const technologiesStyles = `
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 10px;
   border: 1px solid rgba(189, 47, 255, 0.4);
   font-weight: 800;
@@ -365,7 +405,7 @@ const technologiesStyles = `
 }
 
 .tech-name {
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.2;
   color: #ffffff;
@@ -374,7 +414,7 @@ const technologiesStyles = `
 
 .tech-sub {
   margin-top: 2px;
-  font-size: 0.55rem;
+  font-size: 0.5rem;
   letter-spacing: 0.08em;
   color: #38bdf8;
   white-space: nowrap;
@@ -382,28 +422,40 @@ const technologiesStyles = `
 
 /* ---------- Legend ---------- */
 .orbit-legend {
+  flex: none;
+  width: 300  px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 14px;
-  max-width: 900px;
-  margin: 8px auto 0 auto;
-  padding: 0 16px;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .orbit-legend-item {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
   border: 1px solid rgba(189, 47, 255, 0.3);
   background: rgba(16, 10, 40, 0.7);
   color: #e2e8f0;
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: default;
   transition: border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+}
+
+.orbit-legend-count {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: #38bdf8;
+}
+
+@media (max-width: 860px) {
+  .technologies-layout { flex-direction: column; gap: 12px; }
+  .technologies-stage-col { width: 100%; }
+  .orbit-legend { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .orbit-legend-item { padding: 6px 12px; font-size: 0.8rem; border-radius: 999px; }
+  .orbit-legend-count { display: none; }
 }
 
 .orbit-legend-item:hover,
@@ -426,7 +478,6 @@ const technologiesStyles = `
   .orbit-ring,
   .orbit-counter,
   .orbit-sun::before,
-  .orbit-sun::after,
   .orbit-entrance,
   .tech-card-shell:hover::before,
   .tech-card-shell:hover::after {
@@ -467,7 +518,7 @@ function TechnologyCard({
               boxShadow: `0 0 16px ${technology.accent}28`,
             }}
           >
-            {technology.badge}
+            <technology.icon size={19} color={technology.iconColor} />
           </div>
           <div>
             <div className="tech-name font-display">{technology.name}</div>
@@ -480,36 +531,49 @@ function TechnologyCard({
 }
 
 export default function TechnologiesSection() {
-  const stageRef = useRef<HTMLDivElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const legendRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [activeOrbit, setActiveOrbit] = useState<string | null>(null);
 
-  // Scale the fixed-size canvas down to fit narrower screens.
+  // Fit the whole orbit (width AND height) into the space left beside / above the legend.
   useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const update = () =>
-      setScale(Math.max(0.5, Math.min(1, el.clientWidth / CANVAS)));
+    const layout = layoutRef.current;
+    const legend = legendRef.current;
+    if (!layout || !legend) return;
+    const update = () => {
+      const stacked = window.matchMedia("(max-width: 860px)").matches;
+      const gap = stacked ? 12 : 32;
+      const w = stacked
+        ? layout.clientWidth
+        : layout.clientWidth - legend.offsetWidth - gap;
+      const h = stacked
+        ? layout.clientHeight - legend.offsetHeight - gap
+        : layout.clientHeight;
+      setScale(Math.max(0.3, Math.min(1, (Math.min(w, h) - 16) / CANVAS)));
+    };
     update();
     const observer = new ResizeObserver(update);
-    observer.observe(el);
+    observer.observe(layout);
+    observer.observe(legend);
     return () => observer.disconnect();
   }, []);
 
   return (
     <>
       <style>{technologiesStyles}</style>
-      <section id="technologies" className="relative py-24">
+      <section id="technologies" className="technologies-section">
         <div className="technologies-heading-wrap">
           <h2 className="technologies-section-title font-display">
             Core <span className="technologies-cosmic-gradient">Technologies</span>
           </h2>
         </div>
 
+        <div ref={layoutRef} className="technologies-layout">
+        <div className="technologies-stage-col">
         <div
-          ref={stageRef}
-          className="orbit-stage"
-          style={{ height: CANVAS * scale }}
+          style={{ width: CANVAS * scale, height: CANVAS * scale }}
+          className={`orbit-stage${activeOrbit !== null ? " is-paused" : ""}`}
           aria-label="Technologies grouped by orbit around Eliare"
         >
           <div
@@ -517,15 +581,20 @@ export default function TechnologiesSection() {
             style={{
               width: CANVAS,
               height: CANVAS,
-              transform: `translateX(-50%) scale(${scale})`,
+              transform: `translate(-50%, -50%) scale(${scale})`,
             }}
           >
-            {/* Sun */}
+            {/* Sun: interactive wireframe orb */}
             <div
               className="orbit-sun"
-              style={{ left: CENTER, top: CENTER }}
+              style={{
+                left: CENTER - ORB_SIZE / 2,
+                top: CENTER - ORB_SIZE / 2,
+                width: ORB_SIZE,
+                height: ORB_SIZE,
+              }}
             >
-              <span className="orbit-sun-name font-display">Eliare</span>
+              <EliareOrb size={ORB_SIZE} />
             </div>
 
             {/* Orbits */}
@@ -579,8 +648,10 @@ export default function TechnologiesSection() {
           </div>
         </div>
 
-        {/* Legend: hover to spotlight one orbit */}
-        <div className="orbit-legend">
+        </div>
+
+        {/* Legend (right): hover to spotlight one orbit */}
+        <div ref={legendRef} className="orbit-legend">
           {orbits.map((orbit) => {
             const dim = activeOrbit !== null && activeOrbit !== orbit.id;
             return (
@@ -595,9 +666,13 @@ export default function TechnologiesSection() {
               >
                 <span className="orbit-legend-dot" />
                 {orbit.label}
+                <span className="orbit-legend-count font-mono">
+                  {String(orbit.items.length).padStart(2, "0")}
+                </span>
               </div>
             );
           })}
+        </div>
         </div>
       </section>
     </>
