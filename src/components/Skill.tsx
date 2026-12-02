@@ -206,9 +206,12 @@ const technologiesStyles = `
 .technologies-stage-col {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
+  align-self: stretch;
   display: flex;
   justify-content: center;
   align-items: center;
+  touch-action: pan-y;
 }
 
 .technologies-section-title {
@@ -235,6 +238,7 @@ const technologiesStyles = `
 .orbit-stage {
   --tilt-x: ${TILT}deg;
   --tilt-y: 0deg;
+  --orbit-zoom: 1;
   position: relative;
   flex: none;
   overflow: visible;
@@ -501,7 +505,7 @@ const technologiesStyles = `
 
 @media (max-width: 860px) {
   .technologies-layout { flex-direction: column; gap: 16px; }
-  .technologies-stage-col { width: 100%; }
+  .technologies-stage-col { width: 100%; flex: 1 1 auto; min-height: 0; }
   .orbit-legend { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .orbit-legend-item { padding: 8px 16px; font-size: 0.8rem; border-radius: 999px; }
   .orbit-legend-count { display: none; }
@@ -581,8 +585,11 @@ function TechnologyCard({
 
 export default function TechnologiesSection() {
   const layoutRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const scaleRef = useRef(1);
+  const zoomRef = useRef(1);
   const [scale, setScale] = useState(1);
   const [activeOrbit, setActiveOrbit] = useState<string | null>(null);
 
@@ -600,9 +607,16 @@ export default function TechnologiesSection() {
       const h = stacked
         ? layout.clientHeight - legend.offsetHeight - gap
         : layout.clientHeight;
-      setScale(
-        Math.max(0.3, Math.min(SCALE_MAX, (w - 16) / FIT_W, (h - 16) / FIT_H)),
+      const nextScale = Math.max(
+        0.3,
+        Math.min(SCALE_MAX, (w - 16) / FIT_W, (h - 16) / FIT_H),
       );
+      scaleRef.current = nextScale;
+      setScale(nextScale);
+      const stage = stageRef.current;
+      if (stage) {
+        stage.style.perspective = `${(PERSPECTIVE * nextScale * zoomRef.current).toFixed(1)}px`;
+      }
     };
     update();
     const observer = new ResizeObserver(update);
@@ -632,6 +646,7 @@ export default function TechnologiesSection() {
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       gy = nx * 10;
@@ -652,6 +667,85 @@ export default function TechnologiesSection() {
     };
   }, []);
 
+  // Fixed-position 2-finger pinch (plus Ctrl+wheel) zoom in/out.
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const stage = stageRef.current;
+    if (!viewport || !stage) return;
+
+    let pinchStartDist = 0;
+    let pinchStartZoom = zoomRef.current;
+
+    const applyZoom = () => {
+      stage.style.setProperty("--orbit-zoom", zoomRef.current.toFixed(4));
+      stage.style.perspective = `${(PERSPECTIVE * scaleRef.current * zoomRef.current).toFixed(1)}px`;
+    };
+
+    const getTouchDistance = (touches: TouchList) =>
+      Math.hypot(
+        touches[1].clientX - touches[0].clientX,
+        touches[1].clientY - touches[0].clientY,
+      );
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = getTouchDistance(e.touches);
+        pinchStartZoom = zoomRef.current;
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      const dist = getTouchDistance(e.touches);
+      if (pinchStartDist <= 4) {
+        pinchStartDist = dist;
+        pinchStartZoom = zoomRef.current;
+        return;
+      }
+      zoomRef.current = Math.min(
+        10,
+        Math.max(0.15, pinchStartZoom * (dist / pinchStartDist)),
+      );
+      applyZoom();
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        pinchStartDist = getTouchDistance(e.touches);
+        pinchStartZoom = zoomRef.current;
+      } else {
+        pinchStartDist = 0;
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      zoomRef.current = Math.min(
+        10,
+        Math.max(0.15, zoomRef.current * Math.exp(-e.deltaY * 0.01)),
+      );
+      applyZoom();
+    };
+
+    applyZoom();
+
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+    viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+
+    return () => {
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchmove", onTouchMove);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchEnd);
+      viewport.removeEventListener("wheel", onWheel);
+    };
+  }, []);
+
   return (
     <>
       <style>{technologiesStyles}</style>
@@ -663,13 +757,15 @@ export default function TechnologiesSection() {
         </div>
 
         <div ref={layoutRef} className="technologies-layout">
-        <div className="">
+        <div
+          ref={viewportRef}
+          className="technologies-stage-col"
+        >
         <div
           ref={stageRef}
           style={{
             width: FIT_W * scale,
             height: FIT_H * scale,
-            perspective: PERSPECTIVE * scale,
           }}
           className={`orbit-stage${activeOrbit !== null ? " is-paused" : ""}`}
           aria-label="Technologies grouped by orbit around Eliare"
@@ -679,7 +775,7 @@ export default function TechnologiesSection() {
             style={{
               width: CANVAS,
               height: CANVAS,
-              transform: `translate(-50%, -50%) scale3d(${scale}, ${scale}, ${scale}) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))`,
+              transform: `translate(-50%, -50%) scale3d(calc(${scale} * var(--orbit-zoom)), calc(${scale} * var(--orbit-zoom)), calc(${scale} * var(--orbit-zoom))) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))`,
             }}
           >
             {/* Sun: interactive wireframe orb */}
