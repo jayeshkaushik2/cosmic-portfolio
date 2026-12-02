@@ -97,7 +97,21 @@
 
 /* Moving experience and project cards */
 #experience .experience-drift-viewport,
-#projects .projects-drift-viewport,
+#projects .projects-drift-viewport {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding-block: 1.5rem;
+}
+
+#experience .experience-drift-viewport::-webkit-scrollbar,
+#projects .projects-drift-viewport::-webkit-scrollbar {
+  display: none;
+}
+
 #technologies .technologies-drift-viewport {
   position: relative;
   display: block;

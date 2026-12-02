@@ -256,8 +256,9 @@ const footerStyles = `
 
 @media (max-width: 900px) {
   .site-footer-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
   }
 

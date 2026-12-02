@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useHorizontalDragScroll, useIsMobile } from "./useHorizontalDragScroll";
 
 type ProjectItem = {
   name: string;
@@ -130,6 +131,8 @@ const projectsStyles = `
 /* Fixed Ratio & Non-Resizing Outer Card Shell (460 x 370 = 46:37) */
 .proj-card-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 460px;
   height: 370px;
   aspect-ratio: 46 / 37;
@@ -194,7 +197,7 @@ const projectsStyles = `
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  height: 100%;
+  flex: 1;
   min-height: 0;
   overflow: hidden;
   border-radius: 18.5px;
@@ -368,17 +371,86 @@ const projectsStyles = `
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  cursor: grab;
 }
 
-/* Marquee & Floating Motion (when count > 4) */
+.projects-single-line-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-single-line-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}
+
+@media (max-width: 639px) {
+  .projects-heading-wrap {
+    margin: 0 auto 32px auto;
+  }
+
+  .projects-single-line-row {
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .projects-entrance-wrap {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .proj-card-shell {
+    width: calc(100vw - 32px);
+    max-width: 460px;
+    height: auto;
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  .proj-card-inner {
+    padding: 16px;
+  }
+
+  .proj-highlight-item {
+    -webkit-line-clamp: unset;
+  }
+}
+
+@media (max-width: 479px) {
+  .proj-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Marquee & Floating Motion (when count > 3 or on mobile) */
 .projects-drift-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  cursor: grab;
   position: relative;
   width: 100%;
   padding: 24px 0;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.projects-drift-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-drift-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .projects-drift-track {
@@ -390,8 +462,16 @@ const projectsStyles = `
   animation: projectsDriftRightToLeft var(--projects-drift-speed, 42s) linear infinite;
 }
 
-.projects-drift-viewport:hover .projects-drift-track {
+.projects-drift-viewport:hover .projects-drift-track,
+.projects-drift-viewport.is-dragging .projects-drift-track {
   animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .projects-drift-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
 }
 
 .projects-bob-1 { animation: projectsZeroGravityBob 5.2s ease-in-out infinite; }
@@ -507,8 +587,11 @@ function ProjectCard({
 }
 
 export default function ProjectsSection() {
+  const { scrollRef, isInteracting, dragHandlers } =
+    useHorizontalDragScroll<HTMLDivElement>();
+  const isMobile = useIsMobile();
   const isSingleLine = projectsData.length <= 3;
-  const shouldDrift = !isSingleLine;
+  const shouldDrift = isMobile || !isSingleLine;
   const displayedProjects = shouldDrift
     ? [...projectsData, ...projectsData]
     : projectsData;
@@ -525,8 +608,14 @@ export default function ProjectsSection() {
 
         {shouldDrift ? (
           <div
-            className="projects-drift-viewport"
-            style={{ "--projects-drift-speed": "42s" } as CSSProperties}
+            ref={scrollRef}
+            className={`projects-drift-viewport${isInteracting ? " is-dragging" : ""}`}
+            style={
+              {
+                "--projects-drift-speed": isMobile ? "30s" : "42s",
+              } as CSSProperties
+            }
+            {...dragHandlers}
           >
             <div className="projects-drift-track" aria-label="Projects">
               {displayedProjects.map((project, index) => (
@@ -539,7 +628,15 @@ export default function ProjectsSection() {
             </div>
           </div>
         ) : (
-          <div className={isSingleLine ? "projects-single-line-scroll" : undefined}>
+          <div
+            ref={isSingleLine ? scrollRef : undefined}
+            className={
+              isSingleLine
+                ? `projects-single-line-scroll${isInteracting ? " is-dragging" : ""}`
+                : undefined
+            }
+            {...(isSingleLine ? dragHandlers : {})}
+          >
             <div
               className="projects-single-line-row"
               style={{ flexWrap: isSingleLine ? "nowrap" : "wrap" }}

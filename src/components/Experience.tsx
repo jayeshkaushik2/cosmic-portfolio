@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useHorizontalDragScroll, useIsMobile } from "./useHorizontalDragScroll";
 
 type ExperienceItem = {
   company: string;
@@ -120,6 +121,8 @@ const experienceStyles = `
 /* Fixed Ratio & Non-Resizing Outer Card Shell (460 x 370 = 46:37) */
 .exp-card-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: 460px;
   height: 370px;
   aspect-ratio: 46 / 37;
@@ -184,7 +187,7 @@ const experienceStyles = `
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  height: 100%;
+  flex: 1;
   min-height: 0;
   overflow: hidden;
   border-radius: 18.5px;
@@ -338,7 +341,22 @@ const experienceStyles = `
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.experience-single-line-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.experience-single-line-scroll.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
 }
 
 .experience-single-line-row {
@@ -360,14 +378,68 @@ const experienceStyles = `
   }
 }
 
-/* Marquee & Floating Motion (when count > 4) */
+@media (max-width: 639px) {
+  .experience-heading-wrap {
+    margin: 0 auto 32px auto;
+  }
+
+  .experience-single-line-row {
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .experience-entrance-wrap {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .exp-card-shell {
+    width: calc(100vw - 32px);
+    max-width: 460px;
+    height: auto;
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  .exp-card-inner {
+    padding: 16px;
+  }
+
+  .exp-highlight-item {
+    -webkit-line-clamp: unset;
+  }
+}
+
+@media (max-width: 479px) {
+  .exp-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Marquee & Floating Motion (when count > 3 or on mobile) */
 .experience-drift-viewport {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  cursor: grab;
   position: relative;
   width: 100%;
   padding: 24px 0;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
   mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+}
+
+.experience-drift-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.experience-drift-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .experience-drift-track {
@@ -379,8 +451,16 @@ const experienceStyles = `
   animation: experienceDriftRightToLeft var(--experience-drift-speed, 36s) linear infinite;
 }
 
-.experience-drift-viewport:hover .experience-drift-track {
+.experience-drift-viewport:hover .experience-drift-track,
+.experience-drift-viewport.is-dragging .experience-drift-track {
   animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  .experience-drift-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
 }
 
 .experience-bob-1 { animation: experienceZeroGravityBob 5.2s ease-in-out infinite; }
@@ -474,8 +554,11 @@ function ExperienceCard({
 }
 
 export default function ExperienceSection() {
+  const { scrollRef, isInteracting, dragHandlers } =
+    useHorizontalDragScroll<HTMLDivElement>();
+  const isMobile = useIsMobile();
   const isSingleLine = experienceData.length <= 3;
-  const shouldDrift = !isSingleLine;
+  const shouldDrift = isMobile || !isSingleLine;
   const displayedExperience = shouldDrift
     ? [...experienceData, ...experienceData]
     : experienceData;
@@ -492,8 +575,14 @@ export default function ExperienceSection() {
 
         {shouldDrift ? (
           <div
-            className="experience-drift-viewport"
-            style={{ "--experience-drift-speed": "36s" } as CSSProperties}
+            ref={scrollRef}
+            className={`experience-drift-viewport${isInteracting ? " is-dragging" : ""}`}
+            style={
+              {
+                "--experience-drift-speed": isMobile ? "24s" : "36s",
+              } as CSSProperties
+            }
+            {...dragHandlers}
           >
             <div className="experience-drift-track" aria-label="Work experience">
               {displayedExperience.map((experience, index) => (
@@ -506,7 +595,15 @@ export default function ExperienceSection() {
             </div>
           </div>
         ) : (
-          <div className={isSingleLine ? "experience-single-line-scroll" : undefined}>
+          <div
+            ref={isSingleLine ? scrollRef : undefined}
+            className={
+              isSingleLine
+                ? `experience-single-line-scroll${isInteracting ? " is-dragging" : ""}`
+                : undefined
+            }
+            {...(isSingleLine ? dragHandlers : {})}
+          >
             <div
               className="experience-single-line-row"
               style={{ flexWrap: isSingleLine ? "nowrap" : "wrap" }}
