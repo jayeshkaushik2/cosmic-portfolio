@@ -505,63 +505,6 @@ export default function NavBar({
             onClick={(e) => handleNavClick(e, "summary")}
             aria-label={`${brandName}, home`}
           >
-            <span className="cosmic-navbar__brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 36 36" fill="none">
-                <circle cx="18" cy="18" r="3.2" fill="#38bdf8" />
-                <ellipse
-                  cx="18"
-                  cy="18"
-                  rx="14"
-                  ry="5.5"
-                  transform="rotate(-30 18 18)"
-                  stroke="url(#atomGrad1)"
-                  strokeWidth="1.8"
-                />
-                <ellipse
-                  cx="18"
-                  cy="18"
-                  rx="14"
-                  ry="5.5"
-                  transform="rotate(30 18 18)"
-                  stroke="url(#atomGrad2)"
-                  strokeWidth="1.8"
-                />
-                <ellipse
-                  cx="18"
-                  cy="18"
-                  rx="14"
-                  ry="5.5"
-                  transform="rotate(90 18 18)"
-                  stroke="#bd2fff"
-                  strokeWidth="1.6"
-                  strokeOpacity="0.9"
-                />
-                <defs>
-                  <linearGradient
-                    id="atomGrad1"
-                    x1="4"
-                    y1="18"
-                    x2="32"
-                    y2="18"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stopColor="#38bdf8" />
-                    <stop offset="1" stopColor="#bd2fff" />
-                  </linearGradient>
-                  <linearGradient
-                    id="atomGrad2"
-                    x1="32"
-                    y1="18"
-                    x2="4"
-                    y2="18"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stopColor="#38bdf8" />
-                    <stop offset="1" stopColor="#7042f8" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </span>
             <span className="cosmic-navbar__brand-name">{brandName}</span>
           </a>
 
