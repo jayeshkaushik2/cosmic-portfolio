@@ -472,7 +472,18 @@ export default function NavBar({
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
-  const handleNavClick = (id: string) => {
+  const handleNavClick = (e, id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    e.preventDefault();
+    target.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    // Optional: updates the URL hash without triggering an instant jump
+    window.history.pushState(null, "", `#${id}`);
     setActiveSection(id);
     closeMobileMenu();
   };
@@ -491,7 +502,7 @@ export default function NavBar({
           <a
             href="#summary"
             className="cosmic-navbar__brand"
-            onClick={() => handleNavClick("summary")}
+            onClick={(e) => handleNavClick(e, "summary")}
             aria-label={`${brandName}, home`}
           >
             <span className="cosmic-navbar__brand-mark" aria-hidden="true">
@@ -563,7 +574,7 @@ export default function NavBar({
                   key={item.id}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
-                  onClick={() => handleNavClick(item.id)}
+                  onClick={(e) => handleNavClick(e, item.id)}
                   className={`cosmic-navbar__link${isActive ? " is-active" : ""}`}
                 >
                   {item.label}
@@ -647,7 +658,7 @@ export default function NavBar({
               key={item.id}
               href={item.href}
               className={activeSection === item.id ? "is-active" : undefined}
-              onClick={() => handleNavClick(item.id)}
+              onClick={(e) => handleNavClick(e, item.id)}
             >
               {item.label}
             </a>
