@@ -6,27 +6,24 @@ const Summary = () => {
     <section className="summary-section" id="summary">
       <div className="summary-content">
 
-        <span className="summary-label">
+        <span className="summary-description">
           ENGINEER · INNOVATOR
         </span>
 
         <div className="summary-header-group">
           <h1 className="summary-name">
-            <span className="name-white">Jayesh</span>{" "}
-            <span className="name-gradient">Kaushik</span>
+            <span className="name-white">Jayesh Kaushik</span>{" "}
           </h1>
 
           <h2 className="summary-subtitle">
             <span className="subtitle-main">
               Engineer, Building Future
             </span>
-            <span className="subtitle-highlight">
+            {/* <span className="subtitle-highlight">
               Innovation Into Existence.
-            </span>
+            </span> */}
           </h2>
         </div>
-
-        <div className="summary-divider" />
 
         <p className="summary-description">
           Turning ideas into technology.

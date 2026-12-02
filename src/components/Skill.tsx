@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -123,6 +123,9 @@ const TILT = 66; // flatter plane = wider, shorter orbit that fills a wide space
 const LEAN = 7; // max extra cursor lean, in deg (used for the worst-case height below)
 const PERSPECTIVE = 3200;
 const SCALE_MAX = 2; // allow the orbit to grow past its designed size
+const SCROLL_ZOOM_MIN = 0.32; // orbit zoom multiplier when entering/leaving the section
+const DESKTOP_SCROLL_ZOOM_MAX = 1.1; // peak scroll zoom multiplier on desktop
+const MOBILE_SCROLL_ZOOM_MAX = 2.5; // peak scroll zoom multiplier on mobile view (max-width: 639px)
 const MAX_RADIUS = Math.max(...orbits.map((o) => o.radius));
 const FIT_W = 2 * (MAX_RADIUS + 55) * 1.03; // outer ring + half a card each side
 
@@ -584,14 +587,24 @@ function TechnologyCard({
 }
 
 export default function TechnologiesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const layoutRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef(1);
   const zoomRef = useRef(1);
+  const scrollZoomRef = useRef(1);
   const [scale, setScale] = useState(1);
   const [activeOrbit, setActiveOrbit] = useState<string | null>(null);
+
+  const applyOrbitZoom = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const effectiveZoom = scrollZoomRef.current * zoomRef.current;
+    stage.style.setProperty("--orbit-zoom", effectiveZoom.toFixed(4));
+    stage.style.perspective = `${(PERSPECTIVE * scaleRef.current * effectiveZoom).toFixed(1)}px`;
+  }, []);
 
   // Fit the whole orbit (width AND height) into the space left beside / above the legend.
   useEffect(() => {
@@ -613,17 +626,14 @@ export default function TechnologiesSection() {
       );
       scaleRef.current = nextScale;
       setScale(nextScale);
-      const stage = stageRef.current;
-      if (stage) {
-        stage.style.perspective = `${(PERSPECTIVE * nextScale * zoomRef.current).toFixed(1)}px`;
-      }
+      applyOrbitZoom();
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(layout);
     observer.observe(legend);
     return () => observer.disconnect();
-  }, []);
+  }, [applyOrbitZoom]);
 
   // Parallax: the whole system leans toward the cursor. Writes CSS variables directly
   // (no React re-render); cards and the sun counter-rotate from the same variables.
@@ -667,19 +677,66 @@ export default function TechnologiesSection() {
     };
   }, []);
 
+  // Scroll-driven zoom: starts small when entering, zooms in as user scrolls in,
+  // and zooms back out when leaving toward the next/previous section.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const getMaxScrollZoom = () =>
+      window.matchMedia("(max-width: 639px)").matches
+        ? MOBILE_SCROLL_ZOOM_MAX
+        : DESKTOP_SCROLL_ZOOM_MAX;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      scrollZoomRef.current = getMaxScrollZoom();
+      applyOrbitZoom();
+      return;
+    }
+
+    let raf = 0;
+
+    const updateScrollZoom = () => {
+      raf = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const sectionCenter = rect.top + rect.height / 2;
+      const viewportCenter = vh / 2;
+      const maxDist = (vh + rect.height) / 2 || 1;
+      const raw = Math.max(
+        0,
+        Math.min(1, 1 - Math.abs(sectionCenter - viewportCenter) / maxDist),
+      );
+      const t = Math.min(1, raw / 0.85);
+      const eased = t * t * (3 - 2 * t);
+      const maxScrollZoom = getMaxScrollZoom();
+      scrollZoomRef.current =
+        SCROLL_ZOOM_MIN + (maxScrollZoom - SCROLL_ZOOM_MIN) * eased;
+      applyOrbitZoom();
+    };
+
+    const scheduleUpdate = () => {
+      if (!raf) raf = requestAnimationFrame(updateScrollZoom);
+    };
+
+    updateScrollZoom();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [applyOrbitZoom]);
+
   // Fixed-position 2-finger pinch (plus Ctrl+wheel) zoom in/out.
   useEffect(() => {
     const viewport = viewportRef.current;
-    const stage = stageRef.current;
-    if (!viewport || !stage) return;
+    if (!viewport) return;
 
     let pinchStartDist = 0;
     let pinchStartZoom = zoomRef.current;
-
-    const applyZoom = () => {
-      stage.style.setProperty("--orbit-zoom", zoomRef.current.toFixed(4));
-      stage.style.perspective = `${(PERSPECTIVE * scaleRef.current * zoomRef.current).toFixed(1)}px`;
-    };
 
     const getTouchDistance = (touches: TouchList) =>
       Math.hypot(
@@ -707,7 +764,7 @@ export default function TechnologiesSection() {
         10,
         Math.max(0.15, pinchStartZoom * (dist / pinchStartDist)),
       );
-      applyZoom();
+      applyOrbitZoom();
     };
 
     const onTouchEnd = (e: TouchEvent) => {
@@ -726,10 +783,10 @@ export default function TechnologiesSection() {
         10,
         Math.max(0.15, zoomRef.current * Math.exp(-e.deltaY * 0.01)),
       );
-      applyZoom();
+      applyOrbitZoom();
     };
 
-    applyZoom();
+    applyOrbitZoom();
 
     viewport.addEventListener("touchstart", onTouchStart, { passive: true });
     viewport.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -744,12 +801,12 @@ export default function TechnologiesSection() {
       viewport.removeEventListener("touchcancel", onTouchEnd);
       viewport.removeEventListener("wheel", onWheel);
     };
-  }, []);
+  }, [applyOrbitZoom]);
 
   return (
     <>
       <style>{technologiesStyles}</style>
-      <section id="technologies" className="technologies-section"  style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
+      <section ref={sectionRef} id="technologies" className="technologies-section"  style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="technologies-heading-wrap">
           <h2 className="technologies-section-title font-display">
             Core <span className="technologies-cosmic-gradient">Technologies</span>

@@ -5,7 +5,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 /* -------------------------------------------------------------------------- */
 
 // Increase or decrease this value to control the number of stars.
-export const NumberOfStars = 900;
+export const NumberOfStars = 150;
 
 // Stars inside this radius (in pixels) are pushed away from the cursor.
 export const CursorRepelRadius = 50;
@@ -16,8 +16,8 @@ export const CursorRepelStrength = 0.40;
 
 // Add more CSS color values to make stars use a random color from this array.
 // By default, every star is white.
-// export const StarColors: string[] = ["white", "#bd2fff",];
-export const StarColors: string[] = ["white", "",];
+export const StarColors: string[] = ["white", "#eabeff",];
+// export const StarColors: string[] = ["white", "",];
 
 // Circular orbital movement settings.
 export const CircularMotionEnabled = true;

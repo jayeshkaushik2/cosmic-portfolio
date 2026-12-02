@@ -345,7 +345,7 @@ export default function Footer() {
             <span>© {year} · ALL RIGHTS RESERVED</span>
             <span className="site-footer-status">
               <span className="site-footer-dot" aria-hidden="true" />
-              FOUNDER JAY KAUSHIK
+              FOUNDER, JAY KAUSHIK
             </span>
           </div>
         </div>
