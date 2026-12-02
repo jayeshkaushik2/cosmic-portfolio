@@ -7,7 +7,6 @@ import ResumeSection from "./components/Resume";
 import ContactSection from "./components/Contact";
 import "./App.css";
 import Summary from "./components/Summary";
-import MarsRevolving from "./components/MarsRevolving";
 import Footer from "./components/Footer";
 
 export default function App() {
