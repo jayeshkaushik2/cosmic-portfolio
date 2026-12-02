@@ -504,7 +504,7 @@ export default function ProjectsSection() {
   return (
     <>
       <style>{projectsStyles}</style>
-      <section id="projects" className="relative py-24">
+      <section id="projects" className="relative py-24"  style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="projects-heading-wrap">
           <h2 className="projects-section-title font-display">
             My <span className="projects-cosmic-gradient">Projects</span>

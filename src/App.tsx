@@ -7,6 +7,7 @@ import ContactSection from "./components/Contact";
 import "./App.css";
 import Summary from "./components/Summary";
 import MarsRevolving from "./components/MarsRevolving";
+import Footer from "./components/Footer";
 
 export default function App() {
   const openResumeModal = () => {
@@ -22,6 +23,7 @@ export default function App() {
         <ProjectsSection />
         <TechnologiesSection />
         <ContactSection />
+        <Footer />
         {/* <MarsRevolving /> */}
       </main>
     </Layout>

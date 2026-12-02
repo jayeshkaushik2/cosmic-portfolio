@@ -370,7 +370,7 @@ export default function ContactSection({ onSubmit: onSubmitMessage }: ContactSec
   return (
     <>
       <style>{contactStyles}</style>
-      <section id="contact" className="contact-section">
+      <section id="contact" className="contact-section" style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="contact-heading-wrap">
           <h2 className="contact-title font-display">
             Contact <span className="contact-cosmic-gradient">Me</span>

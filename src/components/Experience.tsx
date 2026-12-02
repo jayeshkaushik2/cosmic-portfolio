@@ -471,7 +471,7 @@ export default function ExperienceSection() {
   return (
     <>
       <style>{experienceStyles}</style>
-      <section id="experience" className="relative py-24">
+      <section id="experience" className="relative py-24" style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="experience-heading-wrap">
           <h2 className="experience-section-title font-display">
             Work <span className="experience-cosmic-gradient">Experience</span>

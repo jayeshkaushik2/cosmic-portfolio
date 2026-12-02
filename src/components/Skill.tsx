@@ -114,9 +114,29 @@ const orbits: Orbit[] = [
   },
 ];
 
-const CANVAS = 820; // square canvas the orbits are laid out in
+const CANVAS = 820; // square box the orbits are laid out in (centre of the system)
 const ORB_SIZE = 150; // px, size of the Eliare orb
 const CENTER = CANVAS / 2;
+
+/* ---- 3D camera ---- */
+const TILT = 66; // flatter plane = wider, shorter orbit that fills a wide space (try 62–70)
+const LEAN = 7; // max extra cursor lean, in deg (used for the worst-case height below)
+const PERSPECTIVE = 3200;
+const SCALE_MAX = 2; // allow the orbit to grow past its designed size
+const MAX_RADIUS = Math.max(...orbits.map((o) => o.radius));
+const FIT_W = 2 * (MAX_RADIUS + 55) * 1.03; // outer ring + half a card each side
+
+// Real vertical extent of the tilted outer ring (front is magnified, back is shrunk
+// by perspective), measured at the tallest lean, plus room for the upright cards.
+const FIT_H = (() => {
+  const t = ((TILT - LEAN) * Math.PI) / 180;
+  const z = MAX_RADIUS * Math.sin(t);
+  const ring =
+    MAX_RADIUS *
+    Math.cos(t) *
+    (PERSPECTIVE / (PERSPECTIVE - z) + PERSPECTIVE / (PERSPECTIVE + z));
+  return ring + 110;
+})();
 
 const technologiesStyles = `
 @property --tech-glow-angle {
@@ -154,6 +174,7 @@ const technologiesStyles = `
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: 72px 12px 8px;          /* was 84px 24px 20px */
 }
 
 .technologies-heading-wrap {
@@ -161,6 +182,7 @@ const technologiesStyles = `
   max-width: 1280px;
   margin: 0 auto 28px auto;
   text-align: center;
+  margin: 0 auto 12px auto;        /* was 0 auto 28px auto */
 }
 
 .technologies-layout {
@@ -172,6 +194,10 @@ const technologiesStyles = `
   display: flex;
   align-items: center;
   gap: 32px;
+  max-width: 1600px;               /* was 1240px */
+  gap: 10px;                       /* was 32px */
+  /* clips only the top edge, so nothing can ride up over the "Core Technologies" title */
+  clip-path: inset(0 -100vw -100vh -100vw);
 }
 
 .technologies-stage-col {
@@ -204,9 +230,21 @@ const technologiesStyles = `
 
 /* ---------- Stage ---------- */
 .orbit-stage {
+  --tilt-x: ${TILT}deg;
+  --tilt-y: 0deg;
   position: relative;
   flex: none;
   overflow: visible;
+}
+
+/* 3D: every wrapper between the stage and a card must keep preserve-3d
+   (no opacity / filter / overflow on them or the cards flatten into the ring plane). */
+.orbit-canvas,
+.orbit-ring,
+.orbit-item-pos,
+.orbit-counter,
+.orbit-anchor {
+  transform-style: preserve-3d;
 }
 
 .orbit-canvas {
@@ -218,7 +256,8 @@ const technologiesStyles = `
 /* ---------- Sun (interactive wireframe orb) ---------- */
 .orbit-sun {
   position: absolute;
-  z-index: 5;
+  /* billboard: undo the camera tilt so the orb always faces the viewer */
+  transform: rotateY(calc(var(--tilt-y) * -1)) rotateX(calc(var(--tilt-x) * -1));
 }
 
 .orbit-sun::before {
@@ -273,10 +312,16 @@ const technologiesStyles = `
   animation: orbitSpin var(--orbit-duration, 60s) linear infinite;
   animation-direction: var(--orbit-dir, normal);
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.orbit-ring.is-dim { opacity: 0.22; }
+/* dim without opacity (opacity would flatten the 3D children) */
+.orbit-ring.is-dim {
+  border-color: rgba(189, 47, 255, 0.07) !important;
+  box-shadow: none !important;
+}
+
+.orbit-ring.is-dim .tech-card-shell { opacity: 0.25; }
 
 /* Hovering any card freezes the whole system so it is easy to read and click. */
 .orbit-stage.is-paused .orbit-ring,
@@ -309,7 +354,8 @@ const technologiesStyles = `
   position: absolute;
   left: 0;
   top: 0;
-  transform: translate(-50%, -50%);
+  /* billboard: undo the camera tilt so every card stands upright and faces the viewer */
+  transform: translate(-50%, -50%) rotateY(calc(var(--tilt-y) * -1)) rotateX(calc(var(--tilt-x) * -1));
   pointer-events: auto;
 }
 
@@ -326,7 +372,7 @@ const technologiesStyles = `
   padding: 1.5px;
   background: rgba(189, 47, 255, 0.25);
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.9);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.4s ease;
   text-align: center;
   cursor: default;
 }
@@ -423,7 +469,7 @@ const technologiesStyles = `
 /* ---------- Legend ---------- */
 .orbit-legend {
   flex: none;
-  width: 300  px;
+  width: 220px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -533,6 +579,7 @@ function TechnologyCard({
 export default function TechnologiesSection() {
   const layoutRef = useRef<HTMLDivElement>(null);
   const legendRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [activeOrbit, setActiveOrbit] = useState<string | null>(null);
 
@@ -550,7 +597,9 @@ export default function TechnologiesSection() {
       const h = stacked
         ? layout.clientHeight - legend.offsetHeight - gap
         : layout.clientHeight;
-      setScale(Math.max(0.3, Math.min(1, (Math.min(w, h) - 16) / CANVAS)));
+      setScale(
+        Math.max(0.3, Math.min(SCALE_MAX, (w - 16) / FIT_W, (h - 16) / FIT_H)),
+      );
     };
     update();
     const observer = new ResizeObserver(update);
@@ -559,10 +608,51 @@ export default function TechnologiesSection() {
     return () => observer.disconnect();
   }, []);
 
+  // Parallax: the whole system leans toward the cursor. Writes CSS variables directly
+  // (no React re-render); cards and the sun counter-rotate from the same variables.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tx = TILT, ty = 0, gx = TILT, gy = 0, raf = 0;
+    const tick = () => {
+      tx += (gx - tx) * 0.08;
+      ty += (gy - ty) * 0.08;
+      stage.style.setProperty("--tilt-x", `${tx.toFixed(2)}deg`);
+      stage.style.setProperty("--tilt-y", `${ty.toFixed(2)}deg`);
+      raf =
+        Math.abs(gx - tx) > 0.02 || Math.abs(gy - ty) > 0.02
+          ? requestAnimationFrame(tick)
+          : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      gy = nx * 10;
+      gx = TILT - ny * LEAN;
+      kick();
+    };
+    const onLeave = () => {
+      gx = TILT;
+      gy = 0;
+      kick();
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
     <>
       <style>{technologiesStyles}</style>
-      <section id="technologies" className="technologies-section">
+      <section id="technologies" className="technologies-section"  style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="technologies-heading-wrap">
           <h2 className="technologies-section-title font-display">
             Core <span className="technologies-cosmic-gradient">Technologies</span>
@@ -570,9 +660,14 @@ export default function TechnologiesSection() {
         </div>
 
         <div ref={layoutRef} className="technologies-layout">
-        <div className="technologies-stage-col">
+        <div className="">
         <div
-          style={{ width: CANVAS * scale, height: CANVAS * scale }}
+          ref={stageRef}
+          style={{
+            width: FIT_W * scale,
+            height: FIT_H * scale,
+            perspective: PERSPECTIVE * scale,
+          }}
           className={`orbit-stage${activeOrbit !== null ? " is-paused" : ""}`}
           aria-label="Technologies grouped by orbit around Eliare"
         >
@@ -581,7 +676,7 @@ export default function TechnologiesSection() {
             style={{
               width: CANVAS,
               height: CANVAS,
-              transform: `translate(-50%, -50%) scale(${scale})`,
+              transform: `translate(-50%, -50%) scale3d(${scale}, ${scale}, ${scale}) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))`,
             }}
           >
             {/* Sun: interactive wireframe orb */}
@@ -594,7 +689,7 @@ export default function TechnologiesSection() {
                 height: ORB_SIZE,
               }}
             >
-              <EliareOrb size={ORB_SIZE} />
+              <EliareOrb size={ORB_SIZE} showLabel={false} />
             </div>
 
             {/* Orbits */}

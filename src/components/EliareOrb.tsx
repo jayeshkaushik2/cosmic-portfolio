@@ -21,7 +21,34 @@ type Layer = (typeof LAYERS)[number];
  * - click / tap on the orb sends a charge pulse through it
  * - only animates while on screen
  */
-export default function EliareOrb({ size = 200 }: { size?: number }) {
+const orbBaseStyles = `
+.eliare-orb { position: relative; pointer-events: none; }
+.eliare-orb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eliare-orb-bloom, .eliare-orb-glow { mix-blend-mode: screen; }
+.eliare-orb-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  background: radial-gradient(closest-side, rgba(7, 4, 20, 0.78), transparent);
+  text-shadow: 0 0 12px rgba(189, 47, 255, 0.95), 0 0 2px #000000;
+}
+`;
+
+export default function EliareOrb({
+  size = 200,
+  showLabel = true,
+  LabelText = "Eliare"
+}: {
+  size?: number;
+  showLabel?: boolean; // the "Eliare" text in the middle; turn off for small orbs
+  LabelText?: string;
+}) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRefs = useRef<Partial<Record<Layer, HTMLCanvasElement | null>>>({});
 
@@ -79,6 +106,7 @@ export default function EliareOrb({ size = 200 }: { size?: number }) {
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
+      <style>{orbBaseStyles}</style>
       {LAYERS.map((name) => (
         <canvas
           key={name}
@@ -88,7 +116,7 @@ export default function EliareOrb({ size = 200 }: { size?: number }) {
           className={`eliare-orb-canvas eliare-orb-${name}`}
         />
       ))}
-      <span className="eliare-orb-name font-display">Eliare</span>
+      {showLabel && <span className="eliare-orb-name font-display">{LabelText}</span>}
     </div>
   );
 }
