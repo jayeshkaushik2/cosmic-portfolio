@@ -46,12 +46,12 @@ const contactStyles = `
 
 @media (min-width: 640px) {
   .contact-section {
-    padding: 96px 24px;
+    padding: 96px 32px;
   }
 }
 
 .contact-heading-wrap {
-  margin-bottom: 40px;
+  margin-bottom: 48px;
   text-align: center;
 }
 
@@ -71,7 +71,7 @@ const contactStyles = `
 }
 
 .contact-subtitle {
-  margin: 12px auto 0 auto;
+  margin: 8px auto 0 auto;
   max-width: 576px;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -88,6 +88,7 @@ const contactStyles = `
 /* Outer Card Shell + Hover Circling White + #bd2fff Beam */
 .contact-card-shell {
   position: relative;
+  width: 100%;
   border-radius: 24px;
   padding: 1.5px;
   background: rgba(189, 47, 255, 0.25);
@@ -140,6 +141,9 @@ const contactStyles = `
 .contact-card-inner {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   border-radius: 22.5px;
   padding: 24px;
   background:
@@ -152,7 +156,7 @@ const contactStyles = `
 
 @media (min-width: 640px) {
   .contact-card-inner {
-    padding: 40px;
+    padding: 32px;
   }
 }
 
@@ -169,17 +173,14 @@ const contactStyles = `
 }
 
 .contact-group {
-  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   text-align: left;
-}
-
-.contact-row-grid .contact-group {
-  margin-bottom: 0;
 }
 
 .contact-label {
   display: block;
-  margin-bottom: 8px;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -191,7 +192,7 @@ const contactStyles = `
   width: 100%;
   box-sizing: border-box;
   border-radius: 12px;
-  padding: 13px 16px;
+  padding: 16px;
   font-size: 0.875rem;
   line-height: 1.5;
   color: #ffffff;
@@ -218,9 +219,8 @@ const contactStyles = `
 }
 
 .contact-status {
-  margin-top: 20px;
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 16px;
   font-size: 0.75rem;
   line-height: 1.5;
   text-align: left;
@@ -250,8 +250,7 @@ const contactStyles = `
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 28px;
-  padding-top: 20px;
+  padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -264,9 +263,9 @@ const contactStyles = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 12px;
-  padding: 13px 28px;
+  padding: 16px 24px;
   font-size: 0.875rem;
   font-weight: 600;
   color: #ffffff;
@@ -370,7 +369,7 @@ export default function ContactSection({ onSubmit: onSubmitMessage }: ContactSec
   return (
     <>
       <style>{contactStyles}</style>
-      <section id="contact" className="contact-section" style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
+      <section id="contact" className="contact-section" style={{minHeight: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="contact-heading-wrap">
           <h2 className="contact-title font-display">
             Contact <span className="contact-cosmic-gradient">Me</span>
@@ -382,7 +381,7 @@ export default function ContactSection({ onSubmit: onSubmitMessage }: ContactSec
 
         <div className="contact-card-shell">
           <form onSubmit={handleSubmit} noValidate className="contact-card-inner">
-            <div className="contact-row-grid contact-group">
+            <div className="contact-row-grid">
               <div className="contact-group">
                 <label htmlFor="contact-name" className="contact-label font-mono">
                   YOUR NAME *

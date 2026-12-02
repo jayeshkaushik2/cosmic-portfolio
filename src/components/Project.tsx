@@ -81,10 +81,16 @@ const projectsStyles = `
 }
 
 .projects-heading-wrap {
-  max-width: 1280px;
-  margin: 0 auto 40px auto;
+  max-width: 1440px;
+  margin: 0 auto 48px auto;
   padding: 0 16px;
   text-align: center;
+}
+
+@media (min-width: 640px) {
+  .projects-heading-wrap {
+    padding: 0 32px;
+  }
 }
 
 .projects-section-title {
@@ -192,7 +198,7 @@ const projectsStyles = `
   min-height: 0;
   overflow: hidden;
   border-radius: 18.5px;
-  padding: 22px 24px;
+  padding: 24px;
   background:
     radial-gradient(120% 90% at 0% 0%, rgba(189, 47, 255, 0.14) 0%, transparent 55%),
     linear-gradient(165deg, rgba(16, 10, 40, 0.94) 0%, rgba(7, 4, 20, 0.98) 100%);
@@ -204,6 +210,7 @@ const projectsStyles = `
 .proj-body {
   display: flex;
   flex-direction: column;
+  gap: 16px;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -214,15 +221,14 @@ const projectsStyles = `
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-shrink: 0;
-  margin-bottom: 14px;
 }
 
 .proj-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -230,8 +236,8 @@ const projectsStyles = `
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 12px;
   border: 1px solid rgba(189, 47, 255, 0.4);
@@ -252,7 +258,7 @@ const projectsStyles = `
 }
 
 .proj-subtitle {
-  margin: 3px 0 0 0;
+  margin: 4px 0 0 0;
   font-size: 0.82rem;
   font-weight: 500;
   color: #38bdf8;
@@ -263,7 +269,7 @@ const projectsStyles = `
 
 .proj-badge {
   flex-shrink: 0;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 9999px;
   font-size: 0.68rem;
   font-weight: 500;
@@ -287,7 +293,7 @@ const projectsStyles = `
 
 .proj-highlight-item {
   position: relative;
-  padding-left: 15px;
+  padding-left: 16px;
   font-size: 0.82rem;
   line-height: 1.52;
   color: #cbd5e1;
@@ -301,7 +307,7 @@ const projectsStyles = `
   content: "";
   position: absolute;
   left: 0;
-  top: 7px;
+  top: 8px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -313,15 +319,15 @@ const projectsStyles = `
 .proj-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .proj-tag {
-  padding: 3px 9px;
+  padding: 4px 8px;
   border-radius: 9999px;
   font-size: 0.68rem;
   font-weight: 500;
@@ -344,12 +350,18 @@ const projectsStyles = `
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   width: max-content;
   min-width: 100%;
   margin: 0 auto;
-  padding: 24px 32px;
+  padding: 24px 16px;
   box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .projects-single-line-row {
+    padding: 24px 32px;
+  }
 }
 
 .projects-single-line-scroll {
@@ -372,7 +384,7 @@ const projectsStyles = `
 .projects-drift-track {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   width: max-content;
   padding: 0 16px;
   animation: projectsDriftRightToLeft var(--projects-drift-speed, 42s) linear infinite;
@@ -504,7 +516,7 @@ export default function ProjectsSection() {
   return (
     <>
       <style>{projectsStyles}</style>
-      <section id="projects" className="relative py-24"  style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
+      <section id="projects" className="relative py-24" style={{minHeight: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="projects-heading-wrap">
           <h2 className="projects-section-title font-display">
             My <span className="projects-cosmic-gradient">Projects</span>

@@ -71,10 +71,16 @@ const experienceStyles = `
 }
 
 .experience-heading-wrap {
-  max-width: 1280px;
-  margin: 0 auto 40px auto;
+  max-width: 1440px;
+  margin: 0 auto 48px auto;
   padding: 0 16px;
   text-align: center;
+}
+
+@media (min-width: 640px) {
+  .experience-heading-wrap {
+    padding: 0 32px;
+  }
 }
 
 .experience-section-title {
@@ -182,7 +188,7 @@ const experienceStyles = `
   min-height: 0;
   overflow: hidden;
   border-radius: 18.5px;
-  padding: 22px 24px;
+  padding: 24px;
   background:
     radial-gradient(120% 90% at 0% 0%, rgba(189, 47, 255, 0.14) 0%, transparent 55%),
     linear-gradient(165deg, rgba(16, 10, 40, 0.94) 0%, rgba(7, 4, 20, 0.98) 100%);
@@ -194,6 +200,7 @@ const experienceStyles = `
 .exp-body {
   display: flex;
   flex-direction: column;
+  gap: 16px;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -204,15 +211,14 @@ const experienceStyles = `
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-shrink: 0;
-  margin-bottom: 14px;
 }
 
 .exp-identity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -220,8 +226,8 @@ const experienceStyles = `
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 12px;
   border: 1px solid rgba(189, 47, 255, 0.4);
@@ -242,7 +248,7 @@ const experienceStyles = `
 }
 
 .exp-role {
-  margin: 3px 0 0 0;
+  margin: 4px 0 0 0;
   font-size: 0.82rem;
   font-weight: 500;
   color: #38bdf8;
@@ -253,7 +259,7 @@ const experienceStyles = `
 
 .exp-tenure {
   flex-shrink: 0;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: 9999px;
   font-size: 0.68rem;
   font-weight: 500;
@@ -277,7 +283,7 @@ const experienceStyles = `
 
 .exp-highlight-item {
   position: relative;
-  padding-left: 15px;
+  padding-left: 16px;
   font-size: 0.82rem;
   line-height: 1.52;
   color: #cbd5e1;
@@ -291,7 +297,7 @@ const experienceStyles = `
   content: "";
   position: absolute;
   left: 0;
-  top: 7px;
+  top: 8px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -303,15 +309,15 @@ const experienceStyles = `
 .exp-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   flex-shrink: 0;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .exp-tag {
-  padding: 3px 9px;
+  padding: 4px 8px;
   border-radius: 9999px;
   font-size: 0.68rem;
   font-weight: 500;
@@ -340,12 +346,18 @@ const experienceStyles = `
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   width: max-content;
   min-width: 100%;
   margin: 0 auto;
-  padding: 24px 32px;
+  padding: 24px 16px;
   box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .experience-single-line-row {
+    padding: 24px 32px;
+  }
 }
 
 /* Marquee & Floating Motion (when count > 4) */
@@ -361,7 +373,7 @@ const experienceStyles = `
 .experience-drift-track {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   width: max-content;
   padding: 0 16px;
   animation: experienceDriftRightToLeft var(--experience-drift-speed, 36s) linear infinite;
@@ -471,7 +483,7 @@ export default function ExperienceSection() {
   return (
     <>
       <style>{experienceStyles}</style>
-      <section id="experience" className="relative py-24" style={{height: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
+      <section id="experience" className="relative py-24" style={{minHeight: "100vh", justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column"}}>
         <div className="experience-heading-wrap">
           <h2 className="experience-section-title font-display">
             Work <span className="experience-cosmic-gradient">Experience</span>

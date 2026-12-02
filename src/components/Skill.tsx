@@ -170,32 +170,35 @@ const technologiesStyles = `
   box-sizing: border-box;
   height: 100vh;
   height: 100svh;
-  padding: 84px 24px 20px;
+  padding: 80px 16px 24px;
   display: flex;
   flex-direction: column;
+  gap: 16px;
   overflow: hidden;
-  padding: 72px 12px 8px;          /* was 84px 24px 20px */
+}
+
+@media (min-width: 640px) {
+  .technologies-section {
+    padding: 80px 32px 24px;
+  }
 }
 
 .technologies-heading-wrap {
   flex: none;
-  max-width: 1280px;
-  margin: 0 auto 28px auto;
+  max-width: 1440px;
+  margin: 0 auto;
   text-align: center;
-  margin: 0 auto 12px auto;        /* was 0 auto 28px auto */
 }
 
 .technologies-layout {
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1440px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 32px;
-  max-width: 1600px;               /* was 1240px */
-  gap: 10px;                       /* was 32px */
   /* clips only the top edge, so nothing can ride up over the "Core Technologies" title */
   clip-path: inset(0 -100vw -100vh -100vw);
 }
@@ -292,7 +295,7 @@ const technologiesStyles = `
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  padding: 8px 14px;
+  padding: 8px 16px;
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -425,9 +428,9 @@ const technologiesStyles = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  min-width: 84px;
-  padding: 8px 10px 7px;
+  gap: 4px;
+  min-width: 80px;
+  padding: 8px;
   border-radius: 14.5px;
   background:
     radial-gradient(120% 90% at 0% 0%, rgba(189, 47, 255, 0.14) 0%, transparent 55%),
@@ -441,8 +444,8 @@ const technologiesStyles = `
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
   border: 1px solid rgba(189, 47, 255, 0.4);
   font-weight: 800;
@@ -459,7 +462,7 @@ const technologiesStyles = `
 }
 
 .tech-sub {
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 0.5rem;
   letter-spacing: 0.08em;
   color: #38bdf8;
@@ -469,17 +472,17 @@ const technologiesStyles = `
 /* ---------- Legend ---------- */
 .orbit-legend {
   flex: none;
-  width: 220px;
+  width: 224px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .orbit-legend-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 16px;
   border-radius: 14px;
   border: 1px solid rgba(189, 47, 255, 0.3);
   background: rgba(16, 10, 40, 0.7);
@@ -497,10 +500,10 @@ const technologiesStyles = `
 }
 
 @media (max-width: 860px) {
-  .technologies-layout { flex-direction: column; gap: 12px; }
+  .technologies-layout { flex-direction: column; gap: 16px; }
   .technologies-stage-col { width: 100%; }
   .orbit-legend { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .orbit-legend-item { padding: 6px 12px; font-size: 0.8rem; border-radius: 999px; }
+  .orbit-legend-item { padding: 8px 16px; font-size: 0.8rem; border-radius: 999px; }
   .orbit-legend-count { display: none; }
 }
 
@@ -590,7 +593,7 @@ export default function TechnologiesSection() {
     if (!layout || !legend) return;
     const update = () => {
       const stacked = window.matchMedia("(max-width: 860px)").matches;
-      const gap = stacked ? 12 : 32;
+      const gap = stacked ? 16 : 32;
       const w = stacked
         ? layout.clientWidth
         : layout.clientWidth - legend.offsetWidth - gap;

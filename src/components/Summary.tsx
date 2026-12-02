@@ -10,19 +10,21 @@ const Summary = () => {
           ENGINEER · INNOVATOR
         </span>
 
-        <h1 className="summary-name">
-          <span className="name-white">Jayesh</span>{" "}
-          <span className="name-gradient">Kaushik</span>
-        </h1>
+        <div className="summary-header-group">
+          <h1 className="summary-name">
+            <span className="name-white">Jayesh</span>{" "}
+            <span className="name-gradient">Kaushik</span>
+          </h1>
 
-        <h2 className="summary-subtitle">
-          <span className="subtitle-main">
-            Engineer, Building Future
-          </span>
-          <span className="subtitle-highlight">
-            Innovation Into Existence.
-          </span>
-        </h2>
+          <h2 className="summary-subtitle">
+            <span className="subtitle-main">
+              Engineer, Building Future
+            </span>
+            <span className="subtitle-highlight">
+              Innovation Into Existence.
+            </span>
+          </h2>
+        </div>
 
         <div className="summary-divider" />
 

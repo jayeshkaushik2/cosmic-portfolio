@@ -44,7 +44,7 @@ const navBarStyles = `
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
-  height: 70px;
+  height: 64px;
   color: #f8fafc;
   background:
     linear-gradient(180deg, rgba(9, 4, 28, 0.9) 0%, rgba(4, 2, 16, 0.84) 100%);
@@ -80,10 +80,10 @@ const navBarStyles = `
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1440px;
   height: 100%;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -93,11 +93,11 @@ const navBarStyles = `
 .cosmic-navbar__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: 0 0 auto;
   color: #f8fafc;
   text-decoration: none;
-  padding: 4px 8px 4px 2px;
+  padding: 4px 8px;
   border-radius: 999px;
   transition: transform 180ms ease;
 }
@@ -109,8 +109,8 @@ const navBarStyles = `
 .cosmic-navbar__brand-mark {
   position: relative;
   display: grid;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   border-radius: 50%;
 }
@@ -134,8 +134,8 @@ const navBarStyles = `
   position: relative;
   z-index: 1;
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 
 .cosmic-navbar__brand-name {
@@ -156,7 +156,7 @@ const navBarStyles = `
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border-radius: 999px;
   background:
     radial-gradient(120% 100% at 50% 0%, rgba(189, 47, 255, 0.18) 0%, transparent 70%),
@@ -175,7 +175,7 @@ const navBarStyles = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 15px;
+  padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
@@ -214,14 +214,14 @@ const navBarStyles = `
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   flex: 0 0 auto;
 }
 
 .cosmic-navbar__social {
   display: inline-flex;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
@@ -238,8 +238,8 @@ const navBarStyles = `
 
 .cosmic-navbar__social svg {
   display: block;
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .cosmic-navbar__social:hover {
@@ -262,8 +262,8 @@ const navBarStyles = `
 
 .cosmic-navbar__mobile-toggle {
   display: none;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
   padding: 8px;
@@ -282,8 +282,8 @@ const navBarStyles = `
 
 .cosmic-navbar__mobile-toggle svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .cosmic-navbar__mobile-menu {
@@ -298,7 +298,7 @@ const navBarStyles = `
 
 @media (max-width: 1023px) {
   .cosmic-navbar__inner {
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .cosmic-navbar__desktop {
@@ -316,13 +316,13 @@ const navBarStyles = `
   .cosmic-navbar__mobile-menu {
     position: absolute;
     z-index: 2;
-    top: 70px;
+    top: 64px;
     left: 0;
     right: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 14px 20px 18px;
+    gap: 8px;
+    padding: 16px;
     background: rgba(7, 3, 24, 0.97);
     border-bottom: 1px solid rgba(189, 47, 255, 0.35);
     box-shadow: 0 20px 38px rgba(0, 0, 0, 0.75);
@@ -349,7 +349,7 @@ const navBarStyles = `
   .cosmic-navbar__mobile-menu button {
     display: block;
     width: 100%;
-    padding: 10px 12px;
+    padding: 8px 16px;
     border: 1px solid transparent;
     border-radius: 10px;
     background: transparent;
@@ -374,7 +374,7 @@ const navBarStyles = `
 
 @media (max-width: 480px) {
   .cosmic-navbar__inner {
-    padding: 0 14px;
+    padding: 0 16px;
   }
 
   .cosmic-navbar__brand {
@@ -391,8 +391,8 @@ const navBarStyles = `
   }
 
   .cosmic-navbar__brand-mark svg {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
   }
 
   .cosmic-navbar__social {

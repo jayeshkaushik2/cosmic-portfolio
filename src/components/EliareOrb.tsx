@@ -30,7 +30,7 @@ const orbBaseStyles = `
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  padding: 8px 14px;
+  padding: 8px 16px;
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.02em;

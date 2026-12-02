@@ -99,9 +99,9 @@ const footerStyles = `
 .site-footer-inner {
   position: relative;
   z-index: 2;
-  max-width: 1240px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 36px 24px 20px;
+  padding: 48px 32px 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -110,7 +110,7 @@ const footerStyles = `
 .site-footer-grid {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
   align-items: center;
-  gap: 28px 36px;
+  gap: 32px;
   justify-content: space-between;
   display: flex;
 }
@@ -118,7 +118,7 @@ const footerStyles = `
 .site-footer-vision {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   max-width: 440px;
   align-items: center;
 }
@@ -142,7 +142,7 @@ const footerStyles = `
 .site-footer-vision-lines {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   margin: 0;
   font-size: 0.86rem;
   line-height: 1.55;
@@ -157,7 +157,7 @@ const footerStyles = `
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 16px;
 }
 
 .site-footer-heading {
@@ -173,7 +173,7 @@ const footerStyles = `
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .site-footer-contact-link {
@@ -184,8 +184,8 @@ const footerStyles = `
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
   border: 1px solid rgba(189, 47, 255, 0.35);
   background: rgba(189, 47, 255, 0.1);
@@ -202,8 +202,8 @@ const footerStyles = `
 }
 
 .site-footer-contact-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .site-footer-orb-wrap {
@@ -223,7 +223,7 @@ const footerStyles = `
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 16px 24px;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: #94a3b8;
@@ -282,7 +282,7 @@ const footerStyles = `
 
 @media (max-width: 640px) {
   .site-footer-inner {
-    padding: 28px 16px 18px;
+    padding: 32px 16px 24px;
   }
 }
 
